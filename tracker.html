@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-<div class="layout">
+<nav class="tabs" role="tablist"><button role="tab" id="t-hunt" aria-controls="v-hunt">Hunt</button><button role="tab" id="t-overlay" aria-controls="v-overlay">Overlay</button></nav>
+
+<div class="layout" id="v-hunt" role="tabpanel" aria-labelledby="t-hunt">
 <main>
   <header class="top">
     <input id="title" class="title" aria-label="Hunt title" maxlength="60">
@@ -80,6 +82,43 @@
   </details>
 
   <details>
+    <summary>Backup</summary>
+    <p>Your hunt is saved only in this browser. Export a file to keep it or move it.</p>
+    <div class="actions"><button id="export">Export file</button><button id="import">Import file</button>
+    <input type="file" id="file" accept="application/json,.json" hidden></div>
+  </details>
+  <p><a href="./">Guide and questions</a></p>
+</main>
+<aside>
+  <div class="aside-head"><h2 id="aside-title">Overlay preview</h2><button data-go="overlay">Change style</button></div>
+  <iframe src="overlay.html?preview" title="Overlay preview"></iframe>
+</aside>
+</div>
+
+<div class="layout studio" id="v-overlay" role="tabpanel" aria-labelledby="t-overlay" hidden>
+<section class="stage-col">
+  <div class="stage-bar">
+    <div class="phase" id="shapes" role="group" aria-label="Overlay shape"></div>
+    <button id="try-win">Preview a win</button>
+  </div>
+  <div id="stage"><iframe id="stage-frame" src="overlay.html?preview" title="Live overlay preview"></iframe></div>
+  <p id="size-note"></p>
+</section>
+<section>
+  <h2>Style</h2>
+  <div id="styles" role="group" aria-label="Overlay style"></div>
+  <h2>Colours and settings</h2>
+    <div class="settings">
+      <label>Accent<input type="color" id="s-accent"></label>
+      <label>Background<input type="color" id="s-bg"></label>
+      <label>Opacity<input type="range" id="s-opacity" min="0" max="100"></label>
+      <label>Currency<select id="s-currency"><option>€</option><option>$</option><option>£</option><option>kr</option></select></label>
+      <label>Big win from (x)<input id="s-bigX" inputmode="decimal"></label>
+      <label>List scrolling<select id="s-scroll"><option value="auto">Automatic</option><option value="always">Always scroll</option><option value="follow">Only follow current bonus</option></select></label>
+      <label>Scroll speed<input type="range" id="s-speed" min="1" max="10"></label>
+      <label class="check"><input type="checkbox" id="s-reveal">Show each win full size</label>
+    </div>
+  <details>
     <summary>Add to OBS</summary>
     <ol>
       <li>In OBS, open Docks, then Custom Browser Docks. Paste the panel address and dock it.
@@ -91,34 +130,7 @@
     <p>Use the panel inside OBS. A panel open in Chrome or Firefox has its own storage and cannot reach the OBS overlay.</p>
   </details>
 
-  <details open>
-    <summary>Overlay style</summary>
-    <div id="styles" role="group" aria-label="Overlay style"></div>
-  </details>
-
-  <details>
-    <summary>Colours and settings</summary>
-    <div class="settings">
-      <label>Accent<input type="color" id="s-accent"></label>
-      <label>Background<input type="color" id="s-bg"></label>
-      <label>Opacity<input type="range" id="s-opacity" min="0" max="100"></label>
-      <label>Currency<select id="s-currency"><option>€</option><option>$</option><option>£</option><option>kr</option></select></label>
-      <label>Big win from (x)<input id="s-bigX" inputmode="decimal"></label>
-      <label>List scrolling<select id="s-scroll"><option value="auto">Automatic</option><option value="always">Always scroll</option><option value="follow">Only follow current bonus</option></select></label>
-      <label>Scroll speed<input type="range" id="s-speed" min="1" max="10"></label>
-      <label class="check"><input type="checkbox" id="s-reveal">Show each win full size</label>
-    </div>
-  </details>
-
-  <details>
-    <summary>Backup</summary>
-    <p>Your hunt is saved only in this browser. Export a file to keep it or move it.</p>
-    <div class="actions"><button id="export">Export file</button><button id="import">Import file</button>
-    <input type="file" id="file" accept="application/json,.json" hidden></div>
-  </details>
-  <p><a href="./">Guide and questions</a></p>
-</main>
-<aside><h2>Overlay preview</h2><iframe src="overlay.html" title="Overlay preview"></iframe></aside>
+</section>
 </div>
 <script src="core.js"></script>
 <script src="share.js"></script>

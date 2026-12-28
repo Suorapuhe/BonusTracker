@@ -84,6 +84,7 @@ function render() {
   $('table').hidden = !st.count;
   $('undo').disabled = !history.length;
   $('results').hidden = !st.opened;
+  $('aside-title').textContent = st.count ? 'Overlay preview' : 'Overlay preview, sample data';
   drawHunts();
 
   const now = state.games.find(g => g.id === state.current);
@@ -203,20 +204,47 @@ $('copy-text').onclick = async () => {
 
 $('demo').onclick = () => change(s => ({ ...BT.demo(), settings: s.settings }));
 
-for (const [style, { name, accent, bg }] of Object.entries(BT.STYLES)) {
-  const b = document.createElement('button'), sample = document.createElement('span'), x = document.createElement('b');
-  sample.className = 'sample'; x.textContent = '366x';
-  sample.append('292.72 ', x);
-  sample.style.background = bg; sample.style.color = style === 'light' ? '#12161d' : '#fff'; x.style.color = accent;
-  if (style === 'neon') sample.style.boxShadow = `inset 0 0 0 1px ${accent}, inset 0 0 12px ${accent}66`;
-  if (style === 'classic') sample.style.boxShadow = 'inset 0 0 0 2px #c21f2c';
-  if (style === 'broadcast') sample.style.borderTop = `7px solid ${accent}`;
-  if (style === 'floating') sample.style.background = 'linear-gradient(120deg, #31556b, #6b4a63)';
+// Style cards are real overlays with sample data. They load when the Overlay tab opens.
+for (const [style, { name }] of Object.entries(BT.STYLES)) {
+  const b = document.createElement('button'), f = document.createElement('iframe'), label = document.createElement('span');
+  f.loading = 'lazy'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+  f.src = `overlay.html?demo&still&style=${style}`;
+  label.textContent = name;
   b.dataset.style = style;
-  b.append(sample, name);
-  b.onclick = () => change(s => { const { accent, bg, opacity } = BT.STYLES[style]; Object.assign(s.settings, { style, accent, bg, opacity }); });
+  b.append(f, label);
+  b.onclick = () => change(s => { Object.assign(s.settings, BT.pick(style)); });
   $('styles').append(b);
 }
+
+const SHAPES = { list: ['List', 480, 640], box: ['Box', 960, 400], bar: ['Bar', 1920, 160] };
+function setShape(key) {
+  const [name, w, h] = SHAPES[key];
+  for (const b of $('shapes').children) b.setAttribute('aria-pressed', b.dataset.shape === key);
+  $('stage').className = key;
+  $('size-note').textContent = `${name}: set the OBS Browser source to ${w} × ${h}. Other sizes work too, and the overlay picks the closest shape.`;
+}
+for (const [key, [name]] of Object.entries(SHAPES)) {
+  const b = document.createElement('button');
+  b.dataset.shape = key; b.textContent = name; b.onclick = () => setShape(key);
+  $('shapes').append(b);
+}
+setShape('list');
+$('try-win').onclick = () => $('stage-frame').contentWindow.reveal({ name: 'Gates of Olympus', bet: 1, win: 412.5 });
+
+function showTab() {
+  const overlay = location.hash === '#overlay';
+  $('v-hunt').hidden = overlay; $('v-overlay').hidden = !overlay;
+  $('t-hunt').setAttribute('aria-selected', !overlay); $('t-overlay').setAttribute('aria-selected', overlay);
+}
+const go = tab => {
+  window.history.replaceState(null, '', tab === 'overlay' ? '#overlay' : location.pathname);
+  showTab(); scrollTo(0, 0);
+};
+$('t-hunt').onclick = () => go('hunt');
+for (const b of [$('t-overlay'), document.querySelector('[data-go]')]) b.onclick = () => go('overlay');
+addEventListener('hashchange', showTab);
+showTab();
+
 for (const k of ['accent', 'bg', 'currency', 'scroll']) $('s-' + k).onchange = e => change(s => { s.settings[k] = e.target.value; });
 for (const k of ['opacity', 'speed']) $('s-' + k).onchange = e => change(s => { s.settings[k] = Number(e.target.value); });
 $('s-bigX').onchange = e => { const v = BT.parse(e.target.value); if (v != null) change(s => { s.settings.bigX = v; }); e.target.value = state.settings.bigX; };

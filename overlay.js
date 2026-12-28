@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const rows = new Map(), shown = {};
-let state, revealTimer, scrollTimer, scrollKey = '';
+let state, revealTimer, scrollTimer, scrollKey = '', placed = false;
 
 const channels = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const isLight = h => { const [r, g, b] = channels(h); return r * .299 + g * .587 + b * .114 > 150; };
@@ -38,15 +38,27 @@ function makeRow() {
   return li;
 }
 
+const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+// Second neon colour: the accent turned a third of the way round the colour wheel.
+function turn([r, g, b]) {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min || 1;
+  const h = (max === r ? (g - b) / d + 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 - 115;
+  return [0, 8, 4].map(n => { const k = (n + h / 30 + 24) % 12; return Math.round(255 * (.66 - .34 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+}
+
 function theme(s) {
-  const root = document.documentElement;
-  const [r, g, b] = channels(s.bg);
-  root.style.setProperty('--accent', s.accent);
-  root.style.setProperty('--bg', s.bg);
-  root.style.setProperty('--card', `rgba(${r},${g},${b},${s.opacity / 100})`);
-  root.style.setProperty('--on-accent', isLight(s.accent) ? '#0d1a26' : '#ffffff');
+  const root = document.documentElement, set = (k, v) => root.style.setProperty('--' + k, v);
+  const pale = isLight(s.bg), bg = channels(s.bg), accent = channels(s.accent), second = turn(accent);
+  const ink = pale ? [18, 22, 29] : [255, 255, 255], op = s.opacity / 100;
   root.dataset.style = s.style;
-  root.classList.toggle('light', isLight(s.bg));
+  root.classList.toggle('light', pale);
+  set('accent', s.accent); set('accent2', rgba(second, 1)); set('bg', s.bg);
+  set('on-accent', isLight(s.accent) ? '#0b1118' : '#ffffff');
+  set('card-a', rgba(mix(bg, accent, pale ? .07 : .17), op)); set('card-b', rgba(bg, op)); set('card-c', rgba(mix(bg, [22, 128, 92], .5), op));
+  set('solid-a', rgba(mix(bg, accent, pale ? .1 : .2), 1)); set('bg-72', rgba(bg, .72));
+  for (const n of [6, 10, 16, 28, 68, 88]) set('ink-' + String(n).padStart(2, '0'), rgba(ink, n / 100));
+  for (const n of [16, 28, 45, 65]) { set('accent-' + n, rgba(accent, n / 100)); set('accent2-' + n, rgba(second, n / 100)); }
 }
 
 // Until the start amount is back: the average still needed. After that: the profit.
@@ -127,7 +139,16 @@ function scroll() {
   clearTimeout(scrollTimer);
   const at = () => -new DOMMatrix(getComputedStyle(list).transform).m42;
   const go = (y, ms) => { list.style.transition = ms ? `transform ${ms}ms linear` : ''; list.style.transform = `translateY(${-y}px)`; };
-  if (!drift) return go(row ? Math.min(max, Math.max(0, row.offsetTop - list.offsetTop - view / 2 + row.offsetHeight / 2)) : 0);
+  if (!drift) {
+    if (!row) return go(0);
+    // Centre the current bonus, but always start on a whole row.
+    const h = row.offsetHeight, above = Math.max(0, Math.floor((view / h - 1) / 2));
+    const y = Math.max(0, state.games.findIndex(g => g.id === state.current) - above) * h;
+    const lastWhole = Math.ceil(max / h) * h;
+    go(Math.min(y, lastWhole));
+    if (!placed) { list.style.transition = 'none'; list.offsetHeight; requestAnimationFrame(() => { list.style.transition = ''; }); placed = true; }
+    return;
+  }
   const pxPerSecond = speed * 0.4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
   const loop = down => {
     const to = down ? max : 0, ms = Math.abs(to - at()) / pxPerSecond * 1000;
@@ -144,7 +165,7 @@ if (params.has('demo')) {
   const play = () => {
     let s = BT.demo(), i = 0;
     const style = params.get('style');
-    if (Object.hasOwn(BT.STYLES, style)) s = BT.normalize({ ...s, settings: { ...s.settings, ...BT.STYLES[style], style } });
+    if (Object.hasOwn(BT.STYLES, style)) s = BT.normalize({ ...s, settings: { ...s.settings, ...BT.pick(style) } });
     state = undefined;
     render(s);
     if (params.has('still')) return;
@@ -160,7 +181,10 @@ if (params.has('demo')) {
   };
   play();
 } else {
-  render(BT.load());
-  BT.subscribe(render);
+  // The tracker's preview shows a sample hunt until there is a real one.
+  const sample = BT.demo();
+  const show = s => render(params.has('preview') && !s.games.length ? { ...sample, settings: s.settings } : s);
+  show(BT.load());
+  BT.subscribe(show);
 }
 addEventListener('resize', scroll);

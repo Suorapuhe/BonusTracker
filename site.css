@@ -17,5 +17,5 @@ code { overflow-wrap: anywhere; color: var(--accent); font-size: 15px; }
 th, td { text-align: left; vertical-align: top; padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line); } thead th { color: var(--soft); font-weight: 400; } tbody th { white-space: nowrap; }
 footer { color: var(--soft); font-size: 15px; padding-top: 32px; padding-bottom: 40px; }
 @media (max-width: 820px) { .hero { grid-template-columns: minmax(0,1fr); gap: 32px; } iframe { max-width: 390px; } }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 24px; margin-top: 24px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 24px; margin-top: 24px; }
 figure { margin: 0; } figcaption { color: var(--soft); font-size: 15px; } .gallery iframe { background: linear-gradient(140deg, #2b4c61, #5a3f56); border-radius: 12px; }

@@ -25,17 +25,24 @@ const Share = (() => {
     c.width = W; c.height = top + (games.length + (more ? 1 : 0)) * ROW + 44;
     const x = c.getContext('2d'), { accent, bg, bigX } = s.settings, pale = light(bg);
     const ink = pale ? '#12161d' : '#ffffff', soft = .68;
+    const money = ['classic', 'emerald'].includes(s.settings.style) ? accent : ink;
     const put = (t, px, py, size, { color = ink, align = 'left', weight = 500, alpha = 1, width } = {}) => {
       x.font = `${weight} ${size}px ${FONT}`; x.fillStyle = color; x.textAlign = align; x.globalAlpha = alpha;
       if (width) { let cut = t; while (cut && x.measureText(t).width > width) { cut = cut.slice(0, -1); t = cut + '…'; } }
       x.fillText(t, px, py); x.globalAlpha = 1;
       return x.measureText(t).width;
     };
-    x.fillStyle = bg; x.fillRect(0, 0, W, c.height);
+    const hexMix = (p, q, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * (1 - t) + parseInt(q.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+    const style = s.settings.style, fill = x.createLinearGradient(0, 0, W * .35, 620);
+    fill.addColorStop(0, style === 'mono' ? bg : hexMix(bg, style === 'classic' ? '#a01526' : style === 'emerald' ? '#16805c' : accent, pale ? .07 : style === 'classic' || style === 'emerald' ? .42 : .17));
+    fill.addColorStop(1, bg);
+    x.fillStyle = fill; x.fillRect(0, 0, W, c.height);
+    const frame = { classic: '#b81d2b', neon: accent, emerald: accent }[style];
+    if (frame) { const lw = style === 'emerald' ? 2 : 6, o = style === 'emerald' ? 14 : 3; x.strokeStyle = frame; x.lineWidth = lw; x.strokeRect(o, o, W - 2 * o, c.height - 2 * o); }
     put(s.title, P, 74, 34, { weight: 600, width: 620 });
     put(new Date(s.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), W - P, 74, 26, { align: 'right', alpha: soft });
     put('Winnings', P, 128, 24, { alpha: soft });
-    const w = put(BT.money(st.won, s), P, 200, 80, { weight: 700 });
+    const w = put(BT.money(st.won, s), P, 200, 80, { weight: 700, color: money });
     if (st.percent != null) put(BT.pct(st.percent), P + w + 28, 200, 42, { weight: 600, color: st.percent < 0 ? (pale ? '#b3261e' : '#ff8579') : (pale ? '#0b7a42' : '#63dba0') });
     [['Start', BT.money(s.start, s), 130], ['Average', BT.mult(st.avgX), 0]].forEach(([k, v, dx]) => {
       put(k, W - P - dx, 160, 24, { align: 'right', alpha: soft }); put(v, W - P - dx, 200, 36, { align: 'right', weight: 600 });
@@ -50,7 +57,7 @@ const Share = (() => {
       const tag = [st.best?.id === g.id && 'Best win', g.super && 'Super'].filter(Boolean).join(', ');
       if (tag) put(tag, P + 42 + n + 14, y, 23, { color: accent });
       put(BT.money(g.bet, s), 640, y, 29, { align: 'right', alpha: soft });
-      put(g.win == null ? '—' : BT.money(g.win, s), 820, y, 31, { align: 'right', weight: 600 });
+      put(g.win == null ? '—' : BT.money(g.win, s), 820, y, 31, { align: 'right', weight: 600, color: money });
       put(BT.mult(gx), W - P, y, 29, gx != null && gx >= bigX ? { align: 'right', weight: 600, color: accent } : { align: 'right', alpha: soft });
     });
     if (more) put(`and ${more} more`, P + 42, top + games.length * ROW + 20, 26, { alpha: soft });

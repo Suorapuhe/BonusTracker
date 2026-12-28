@@ -7,17 +7,21 @@ const BT = (() => {
 
   // Overlay styles. Picking one also sets its colours, which can then be changed.
   const STYLES = {
-    clean: { name: 'Clean', accent: '#8ecbff', bg: '#10141b', opacity: 94 },
-    light: { name: 'Light', accent: '#0a5bd6', bg: '#ffffff', opacity: 97 },
-    floating: { name: 'Floating', accent: '#7df0c0', bg: '#05070a', opacity: 0 },
-    broadcast: { name: 'Broadcast', accent: '#ff8a3d', bg: '#0a1a33', opacity: 100 },
-    neon: { name: 'Neon', accent: '#ff5fd2', bg: '#0a0713', opacity: 90 },
-    classic: { name: 'Classic', accent: '#f7d64a', bg: '#0a0a0a', opacity: 96 }
+    clean: { name: 'Clean', accent: '#8ecbff', bg: '#0f141c', opacity: 95 },
+    mono: { name: 'Mono', accent: '#ffffff', bg: '#000000', opacity: 92 },
+    neon: { name: 'Neon', accent: '#ff5fd2', bg: '#0a0714', opacity: 92 },
+    classic: { name: 'Classic', accent: '#f4cf5c', bg: '#0b0708', opacity: 97 },
+    emerald: { name: 'Emerald', accent: '#e6c67c', bg: '#052019', opacity: 98 },
+    broadcast: { name: 'Broadcast', accent: '#35d6ff', bg: '#0a1a33', opacity: 100 },
+    light: { name: 'Light', accent: '#0a5bd6', bg: '#fbfcfe', opacity: 98 },
+    floating: { name: 'Floating', accent: '#7df0c0', bg: '#05070a', opacity: 0 }
   };
+
+  const pick = style => { const { accent, bg, opacity } = STYLES[style]; return { style, accent, bg, opacity }; };
 
   const defaults = () => ({
     id: uid(), created: Date.now(), title: 'Bonus hunt', start: 0, phase: 'collect', current: null, games: [],
-    settings: { currency: '€', style: 'clean', accent: '#8ecbff', bg: '#10141b', opacity: 94, bigX: 100, reveal: true, scroll: 'auto', speed: 4 }
+    settings: { currency: '€', ...pick('clean'), bigX: 100, reveal: true, scroll: 'auto', speed: 4 }
   });
 
   const num = (v, fallback = 0) => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : fallback);
@@ -28,7 +32,7 @@ const BT = (() => {
     const d = defaults();
     if (!raw || typeof raw !== 'object') return d;
     const s = { ...(raw.settings || {}) };
-    if (!Object.hasOwn(STYLES, s.style)) { s.style = 'clean'; delete s.accent; delete s.bg; delete s.opacity; }
+    if (!Object.hasOwn(STYLES, s.style)) { Object.assign(s, pick('clean')); }
     const seen = new Set();
     const games = (Array.isArray(raw.games) ? raw.games : []).filter(g => g && typeof g === 'object').map(g => {
       let id = String(g.id || uid());
@@ -146,5 +150,5 @@ const BT = (() => {
     return normalize({ ...defaults(), title: 'Friday bonus hunt', start: 950, phase: 'open', games, current: games[5].id });
   }
 
-  return { STYLES, hunts, archive, forget, load, save, subscribe, normalize, defaults, parse, stats, money, signed, mult, pct, gameX, nextUnopened, demo, uid };
+  return { STYLES, pick, hunts, archive, forget, load, save, subscribe, normalize, defaults, parse, stats, money, signed, mult, pct, gameX, nextUnopened, demo, uid };
 })();
