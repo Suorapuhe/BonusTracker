@@ -2,31 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bonus Tracker overlay</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="overlay.css">
 </head>
 <body>
 <main id="card">
-  <header>
-    <h1 id="title"></h1><span id="progress"></span>
-  </header>
-  <section class="stats">
-    <div><span>Start</span><b id="start"></b></div>
-    <div><span>Winnings</span><b id="won"></b></div>
-    <div><span>Percent</span><b id="percent"></b></div>
-    <div><span>Average</span><b id="avg"></b></div>
+  <header><h1 id="title"></h1><span id="progress"></span></header>
+  <section class="total">
+    <span class="label">Winnings</span>
+    <div><b id="won"></b><b id="percent"></b></div>
   </section>
-  <section id="chart" aria-hidden="true"></section>
-  <p id="need"></p>
-  <div class="cols"><span>Game</span><span>Bet</span><span>Win</span><span>X</span></div>
+  <section class="stats">
+    <div><span class="label">Start</span><b id="start"></b></div>
+    <div><span class="label">Average</span><b id="avg"></b></div>
+    <div><span class="label" id="need-label">Break-even</span><b id="need"></b></div>
+  </section>
+  <div class="cols label"><span>Game</span><span>Bet</span><span>Win</span><span>X</span></div>
   <div id="viewport"><ol id="list"></ol></div>
   <footer id="best"></footer>
-  <div id="reveal" aria-hidden="true">
-    <span id="r-name"></span><strong id="r-win"></strong><em id="r-x"></em>
-  </div>
+  <div id="reveal" aria-hidden="true"><span id="r-name"></span><strong id="r-win"></strong><em id="r-x"></em></div>
 </main>
 <script src="core.js"></script>
 <script src="overlay.js"></script>

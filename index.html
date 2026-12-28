@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Bonus Hunt Tracker for OBS, No Login | Bonus Tracker</title>
 <meta name="description" content="Free bonus hunt tracker for slot streamers. Live OBS overlay, break-even average, saved hunts and Discord results. No login, runs in your browser.">
@@ -17,6 +17,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bonus Tracker overlay showing a bonus hunt in progress">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Bonus Tracker","url":"https://suorapuhe.github.io/BonusTracker/","description":"Bonus hunt tracker with an OBS overlay, saved hunts and Discord results. No login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
@@ -56,6 +57,19 @@
       </tbody>
     </table></div>
     <p>Break-even is recalculated after every bonus, so viewers can follow whether the hunt is still alive.</p>
+  </section>
+
+  <section>
+    <h2>Six overlay styles</h2>
+    <p>Pick one in the tracker and the overlay on stream changes at once. Every style works at every size, and you can set your own colours.</p>
+    <div class="gallery">
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=clean" title="Clean overlay style"></iframe><figcaption>Clean: calm and dark</figcaption></figure>
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=light" title="Light overlay style"></iframe><figcaption>Light: for bright layouts</figcaption></figure>
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=floating" title="Floating overlay style"></iframe><figcaption>Floating: no box, text on the game</figcaption></figure>
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=broadcast" title="Broadcast overlay style"></iframe><figcaption>Broadcast: like a sports graphic</figcaption></figure>
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=neon" title="Neon overlay style"></iframe><figcaption>Neon: a glowing edge</figcaption></figure>
+      <figure><iframe loading="lazy" src="overlay.html?demo&amp;still&amp;style=classic" title="Classic overlay style"></iframe><figcaption>Classic: red frame and gold money</figcaption></figure>
+    </div>
   </section>
 
   <section id="obs">

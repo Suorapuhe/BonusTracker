@@ -4,7 +4,7 @@ Bonus hunt tracker for OBS. No login and no server: the hunt is saved in the bro
 
 - `index.html`: front page and guide
 - `tracker.html`: control panel, used as an OBS Custom Browser Dock
-- `overlay.html`: overlay, used as an OBS Browser source (480 × 640 to start with)
+- `overlay.html`: overlay, used as an OBS Browser source (any size, 480 × 640 to start with)
 
 Open it: https://suorapuhe.github.io/BonusTracker/
 

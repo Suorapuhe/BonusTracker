@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-src 'self'; connect-src https://discord.com https://ptb.discord.com https://canary.discord.com https://discordapp.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-src 'self'; connect-src https://discord.com https://ptb.discord.com https://canary.discord.com https://discordapp.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open the tracker | Bonus Tracker</title>
 <link rel="canonical" href="https://suorapuhe.github.io/BonusTracker/tracker.html">
 <link rel="icon" href="icon.svg">
 <meta name="description" content="Bonus hunt tracker for OBS. No login, everything stays on your computer.">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
@@ -90,8 +91,13 @@
     <p>Use the panel inside OBS. A panel open in Chrome or Firefox has its own storage and cannot reach the OBS overlay.</p>
   </details>
 
+  <details open>
+    <summary>Overlay style</summary>
+    <div id="styles" role="group" aria-label="Overlay style"></div>
+  </details>
+
   <details>
-    <summary>Look and settings</summary>
+    <summary>Colours and settings</summary>
     <div class="settings">
       <label>Accent<input type="color" id="s-accent"></label>
       <label>Background<input type="color" id="s-bg"></label>

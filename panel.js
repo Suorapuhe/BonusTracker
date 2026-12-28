@@ -109,6 +109,7 @@ function render() {
   });
 
   const s = state.settings;
+  for (const b of $('styles').children) b.setAttribute('aria-pressed', b.dataset.style === s.style);
   for (const k of ['accent', 'bg', 'opacity', 'currency', 'bigX', 'scroll', 'speed']) put($('s-' + k), s[k]);
   $('s-reveal').checked = s.reveal;
 }
@@ -202,6 +203,20 @@ $('copy-text').onclick = async () => {
 
 $('demo').onclick = () => change(s => ({ ...BT.demo(), settings: s.settings }));
 
+for (const [style, { name, accent, bg }] of Object.entries(BT.STYLES)) {
+  const b = document.createElement('button'), sample = document.createElement('span'), x = document.createElement('b');
+  sample.className = 'sample'; x.textContent = '366x';
+  sample.append('292.72 ', x);
+  sample.style.background = bg; sample.style.color = style === 'light' ? '#12161d' : '#fff'; x.style.color = accent;
+  if (style === 'neon') sample.style.boxShadow = `inset 0 0 0 1px ${accent}, inset 0 0 12px ${accent}66`;
+  if (style === 'classic') sample.style.boxShadow = 'inset 0 0 0 2px #c21f2c';
+  if (style === 'broadcast') sample.style.borderTop = `7px solid ${accent}`;
+  if (style === 'floating') sample.style.background = 'linear-gradient(120deg, #31556b, #6b4a63)';
+  b.dataset.style = style;
+  b.append(sample, name);
+  b.onclick = () => change(s => { const { accent, bg, opacity } = BT.STYLES[style]; Object.assign(s.settings, { style, accent, bg, opacity }); });
+  $('styles').append(b);
+}
 for (const k of ['accent', 'bg', 'currency', 'scroll']) $('s-' + k).onchange = e => change(s => { s.settings[k] = e.target.value; });
 for (const k of ['opacity', 'speed']) $('s-' + k).onchange = e => change(s => { s.settings[k] = Number(e.target.value); });
 $('s-bigX').onchange = e => { const v = BT.parse(e.target.value); if (v != null) change(s => { s.settings.bigX = v; }); e.target.value = state.settings.bigX; };
