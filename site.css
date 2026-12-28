@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg: #14101f; --line: #40374f; --ink: #f6f3fb; --soft: #b9afc9; --accent: #ffc53d; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+.bar, main, footer { max-width: 1080px; margin: auto; padding: 20px 24px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; } nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+a { color: var(--accent); text-underline-offset: 3px; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero { display: grid; grid-template-columns: minmax(0,1fr) 390px; gap: 56px; align-items: center; padding: 32px 0 24px; }
+iframe { width: 100%; aspect-ratio: 3 / 4; border: 0; color-scheme: light; }
+h1, h2 { font-family: Bahnschrift, "Roboto Condensed", "Arial Narrow", Arial, sans-serif; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(38px, 6vw, 62px); margin: 0 0 20px; } h2 { font-size: 32px; margin: 0 0 16px; } h3 { font-size: 18px; margin: 24px 0 4px; }
+.lead { font-size: 20px; } .soft { color: var(--soft); }
+p, li { max-width: 66ch; } h3 + p { margin-top: 0; }
+section:not(.hero) { padding: 44px 0 12px; } li { margin-bottom: 10px; padding-left: 4px; }
+.button { display: inline-block; background: var(--accent); color: #17131f; font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 6px; } .button:hover { background: #ffd56e; }
+code { overflow-wrap: anywhere; color: var(--accent); font-size: 15px; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line); } thead th { color: var(--soft); font-weight: 400; } tbody th { white-space: nowrap; }
+footer { color: var(--soft); font-size: 15px; padding-top: 32px; padding-bottom: 40px; }
+@media (max-width: 820px) { .hero { grid-template-columns: minmax(0,1fr); gap: 32px; } iframe { max-width: 390px; } }

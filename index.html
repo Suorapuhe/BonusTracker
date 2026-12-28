@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Bonus Hunt Tracker for OBS, No Login | Bonus Tracker</title>
+<meta name="description" content="Free bonus hunt tracker for slot streamers. Live OBS overlay, break-even average, saved hunts and Discord results. No login, runs in your browser.">
+<link rel="canonical" href="https://suorapuhe.github.io/BonusTracker/">
+<link rel="icon" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bonus Tracker">
+<meta property="og:title" content="Free Bonus Hunt Tracker for OBS">
+<meta property="og:description" content="Live overlay, break-even average, saved hunts and Discord results. No login.">
+<meta property="og:url" content="https://suorapuhe.github.io/BonusTracker/">
+<meta property="og:image" content="https://suorapuhe.github.io/BonusTracker/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bonus Tracker overlay showing a bonus hunt in progress">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bonus Tracker","url":"https://suorapuhe.github.io/BonusTracker/","description":"Bonus hunt tracker with an OBS overlay, saved hunts and Discord results. No login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+</head>
+<body>
+<header class="bar"><strong>Bonus Tracker</strong><nav><a href="#obs">OBS setup</a><a href="#questions">Questions</a><a href="tracker.html">Open tracker</a></nav></header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Free bonus hunt tracker for OBS</h1>
+      <p class="lead">Add your slots, open the bonuses and type in the wins. The overlay on your stream updates by itself and shows the average you still need to break even.</p>
+      <p><a class="button" href="tracker.html">Start a bonus hunt</a></p>
+      <p class="soft">No login and no download. Your hunts stay in your own browser.</p>
+    </div>
+    <iframe src="overlay.html?demo" title="Sample bonus hunt overlay, playing live"></iframe>
+  </section>
+
+  <section>
+    <h2>How a bonus hunt runs</h2>
+    <ol>
+      <li><b>Collect.</b> Enter your start amount. Add each slot with its bet when you land a bonus, and mark super bonuses.</li>
+      <li><b>Open.</b> Switch to Opening. Type the win, press Enter, and the next slot is up. Each win gets a moment at full size on stream.</li>
+      <li><b>Share.</b> Send the results to your Discord channel with an image of the whole hunt, or save the image yourself.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What the tracker calculates</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Number</th><th>How it is worked out</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th>Multiplier (X)</th><td>Win divided by bet</td><td>292.72 € on a 0.80 € bet is 366x</td></tr>
+        <tr><th>Average</th><td>Mean multiplier of the opened bonuses</td><td>50x, 100x and 150x average 100x</td></tr>
+        <tr><th>Percent</th><td>Winnings compared with the start amount</td><td>950 € start and 1,373.88 € won is +44.62%</td></tr>
+        <tr><th>Break-even</th><td>Amount still missing divided by the bets left to open</td><td>950 € start and ten 0.80 € bonuses need 118.75x each</td></tr>
+      </tbody>
+    </table></div>
+    <p>Break-even is recalculated after every bonus, so viewers can follow whether the hunt is still alive.</p>
+  </section>
+
+  <section id="obs">
+    <h2>Add the bonus hunt overlay to OBS</h2>
+    <ol>
+      <li>In OBS, open Docks, then Custom Browser Docks. Add <code>https://suorapuhe.github.io/BonusTracker/tracker.html</code></li>
+      <li>Under Sources, add a Browser source with <code>https://suorapuhe.github.io/BonusTracker/overlay.html</code> Set the width to 480 and the height to 640.</li>
+      <li>Add a bonus in the dock and check that it appears on the overlay.</li>
+    </ol>
+    <p>Keep the tracker docked inside OBS when you stream. A tracker open in a normal browser has separate storage and cannot update the overlay.</p>
+    <p>Resize the source to fit your own stream layout. A tall source shows a list, a wide one such as 960 × 400 puts the numbers beside the list, and a low one such as 1920 × 160 becomes a bar for the screen edge. Set the size in the source properties so the text stays sharp.</p>
+    <p>You can change the colours, opacity and currency. Long lists can scroll on their own, all the time or only while you collect.</p>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <h3>What is a bonus hunt?</h3>
+    <p>A streamer plays several slots until each one lands a bonus round, saves the bonuses without playing them, and then opens them all in a row. The start amount is what the hunt has to win back.</p>
+    <h3>Is the bonus tracker free?</h3>
+    <p>Yes. There is no paid version and no account.</p>
+    <h3>Where are my hunts saved?</h3>
+    <p>In the browser you use, on your own computer. Clearing browser data deletes them, so export the hunts you want to keep. Results leave your computer only when you press Send to Discord.</p>
+    <h3>Does it connect to a casino?</h3>
+    <p>No. You type in the slots, bets and wins yourself, so it works with any slot.</p>
+    <h3>Can I use it without OBS?</h3>
+    <p>Yes. Open the tracker in any modern browser to log hunts, save them and share the results.</p>
+  </section>
+
+  <p><a class="button" href="tracker.html">Start a bonus hunt</a></p>
+</main>
+<footer>For adults only. Bonus Tracker records results and does not offer gambling. <a href="https://github.com/Suorapuhe/BonusTracker">Source code on GitHub</a></footer>
+</body>
+</html>
